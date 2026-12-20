@@ -1,0 +1,15 @@
+﻿# ARAD_1K (NTIRE 2022), 31 bands 400-700 nm, 482x512 images.
+# train_list.txt = 897 scenes (drops 0314, 0340, 0531: negative / near-zero spectra);
+# use split_txt/train_list_900.txt for all 900. The official test RGBs have no ground
+# truth, so the 50 validation scenes are used for both validation and test.
+name: arad1k
+root: dataset/ARAD1K
+splits:
+  train: split_txt/train_list.txt
+  val: split_txt/valid_list.txt
+  test: split_txt/valid_list.txt
+crop_size: 128                 # random training crops
+patches_per_scene: 8           # crops per scene per epoch (897 x 8 = 7176 samples)
+augment: true                  # random 90-degree rotation + flips
+eval_crop: null                # full image for val/test (trimmed to 480x512)
+cache: false                   # 897 cubes would need ~14 GB RAM; read from disk instead

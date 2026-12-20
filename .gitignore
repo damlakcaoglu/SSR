@@ -1,0 +1,21 @@
+# datasets are not part of the repository (only their split lists)
+SSR/dataset/**
+!SSR/dataset/*/
+!SSR/dataset/*/split_txt/
+!SSR/dataset/*/split_txt/*.txt
+!SSR/dataset/*/README.txt
+
+# training output
+SSR/checkpoint/
+checkpoint/
+output/
+*.pth
+
+# external code cloned by the user
+SSR/tools/hsi2rgb/
+
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/

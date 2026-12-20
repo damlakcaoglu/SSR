@@ -1,0 +1,14 @@
+﻿# Harvard, 31 bands 420-720 nm, 1040x1392 scenes; RGB synthesized with
+# tools/make_harvard_rgb.py (HSI2RGB, D65). Scene split 36 / 7 / 7 (tools/make_splits.py).
+name: harvard
+root: dataset/HARWARD
+rgb_dir: RGB
+splits:
+  train: split_txt/train_list.txt
+  val: split_txt/val_list.txt
+  test: split_txt/test_list.txt
+crop_size: 128
+patches_per_scene: 64          # 36 x 64 = 2304 random crops per epoch
+augment: true
+eval_crop: 512                 # centre 512x512 of each scene (full 1040x1392 does not fit in 6 GB)
+cache: true                    # ~3.5 GB in RAM (float16)

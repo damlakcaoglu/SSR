@@ -1,0 +1,12 @@
+﻿# CAVE, 31 bands 400-700 nm, 512x512 scenes. Scene split 22 / 5 / 5 (tools/make_splits.py).
+name: cave
+root: dataset/CAVE
+splits:
+  train: split_txt/train_list.txt
+  val: split_txt/val_list.txt
+  test: split_txt/test_list.txt
+crop_size: 128
+patches_per_scene: 64          # 22 x 64 = 1408 random crops per epoch
+augment: true
+eval_crop: null                # full 512x512 scene
+cache: true                    # ~0.5 GB in RAM

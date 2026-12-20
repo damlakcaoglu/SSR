@@ -1,0 +1,17 @@
+﻿# Default training settings for train.py. Every key can be overridden on the
+# command line, e.g.  python train.py --dataset cave --method MSTPP --lr 4e-4
+dataset: dfc2018            # name of configs/datasets/<dataset>.yaml, or a path to a yaml file
+method: HSCNN+              # see model.py (MODEL_BUILDERS)
+lr: 0.0002
+batch_size: 16
+start_epoch: 1
+end_epoch: 200
+save_epoch: 5               # also save every N epochs (ignored with save_best_only)
+save_best_only: false       # keep only net_best.pth
+threads: 0                  # DataLoader workers (0 is safest on Windows / with cache: true)
+outf: checkpoint/           # runs go to <outf>/<dataset>/<method>_b<bs>_lr<lr>/<time>/
+gpus: "0"
+amp: true                   # float16 autocast on GPU (switched off automatically on GTX 16xx)
+max_iters_per_epoch: 0      # >0 cuts each epoch short (quick tests)
+seed: null
+pretrained_model_path: null # resume from a checkpoint written by train.py

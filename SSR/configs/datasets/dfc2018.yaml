@@ -1,0 +1,11 @@
+# DFC2018 (one 4172x1202 scene, 48 bands 380-1050 nm). Patches of crop_size with
+# stride crop_size, split in order by ratio (original hsi_dataset_rs.py behaviour).
+name: dfc2018
+root: dataset/DFC2018          # relative to the SSR folder, or an absolute path
+hsi_file: DFC2018_48band.mat
+rgb_file: DFC2018_RGB.mat
+hsi_key: image_data
+rgb_key: RGB
+crop_size: 128
+train_ratio: 80                # percent of patches
+val_ratio: 10                  # rest (10%) is the test split

@@ -1,0 +1,20 @@
+# Core requirements for SSR (spectral recovery). Install PyTorch first, matching
+# your CUDA version: https://pytorch.org/get-started/locally/
+# Tested with Python 3.11, torch 2.14 (CUDA 12.6), numpy 2.4.
+torch>=2.1
+numpy
+scipy
+h5py
+opencv-python
+einops
+timm
+scikit-image
+thop
+torchinfo
+pyyaml
+hdf5storage        # test.py --save_dir only
+
+# Optional, only for some models (Linux + CUDA):
+#   GMSR, SSRMamba:  pip install mamba-ssm causal-conv1d
+#   M3SR:            pip install mamba-ssm causal-conv1d triton pytorch_wavelets
+#   RestoreRWKV:     needs nvcc (compiles a CUDA kernel at import)
