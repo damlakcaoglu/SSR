@@ -3,9 +3,6 @@ M3SR: Multi-scale Multi-Perceptual Mamba for Efficient Spectral Reconstruction
 
 Author: Yuze Zhang
 """
-import sys
-sys.path.append('/content/drive/MyDrive/DL4sSR-master/DL4sSR-master/models/M3SR-main')
-
 import os
 import math
 import warnings
@@ -509,7 +506,7 @@ class M3SR(nn.Module):
         super(M3SR, self).__init__()
         self.stage = stage
         self.conv_in = nn.Conv2d(in_channels, n_feat, kernel_size=3, padding=(3 - 1) // 2, bias=False)
-        modules_body = [MSM(dim=48, stage=2, d_group=d_group,num_blocks=num_blocks) for _ in range(stage)]
+        modules_body = [MSM(in_dim=n_feat, out_dim=n_feat, dim=n_feat, stage=2, d_group=d_group,num_blocks=num_blocks) for _ in range(stage)]
         self.body = nn.Sequential(*modules_body)
         self.conv_out = nn.Conv2d(n_feat, out_channels, kernel_size=3, padding=(3 - 1) // 2, bias=False)
 
