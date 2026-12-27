@@ -135,6 +135,7 @@ For repeated experiments, copy `train.yaml`, edit it and pass
 | `dataset` | dfc2018 | `dfc2018`, `arad1k`, `cave`, `harvard`, or a path to a dataset YAML |
 | `method` | HSCNN+ | model name, see [Models](#models) |
 | `lr`, `batch_size` | 2e-4, 16 | Adam learning rate (cosine decay to 1e-8), batch size |
+| `accum_steps` | 1 | split each batch into this many micro-batches (gradient accumulation): less GPU memory, same effective batch |
 | `start_epoch`, `end_epoch` | 1, 200 | epochs to run |
 | `save_epoch` | 5 | also keep a checkpoint every N epochs |
 | `save_best_only` | false | keep only `net_best.pth` |
@@ -233,9 +234,45 @@ response (a 3 × bands matrix). The datasets do not come with one, so the
 wrapper learns it, starting from a uniform average. If you know your sensor's
 response, replace `self.csr` in `DAUNetWrapper` with a fixed tensor.
 
+## Papers
+
+The paper behind each model, with a link to it and to the authors' code where
+it is public. Venues and years are those of the journal or conference version.
+
+| `--method` | paper | venue | links |
+|---|---|---|---|
+| DenseUnet | S. Galliani et al., "Learned spectral super-resolution" | arXiv 2017 | [paper](https://arxiv.org/abs/1703.09470) |
+| CanNet | Y. B. Can, R. Timofte, "An efficient CNN for spectral reconstruction from RGB images" | arXiv 2018 | [paper](https://arxiv.org/abs/1804.04647), [code](https://github.com/ybarancan/efficient_spectral_cnn) |
+| HSCNN+ | Z. Shi et al., "HSCNN+: Advanced CNN-based hyperspectral recovery from RGB images" | CVPRW 2018 | [paper](https://openaccess.thecvf.com/content_cvpr_2018_workshops/w13/html/Shi_HSCNN_Advanced_CNN-Based_CVPR_2018_paper), [code](https://github.com/ngchc/HSCNN-Plus) |
+| MSCNN | Y. Yan et al., "Accurate spectral super-resolution from single RGB image using multi-scale CNN" | PRCV 2018 | [paper](https://arxiv.org/abs/1806.03575), [code](https://github.com/SaoYan/Multiscale-Super-Spectral) |
+| sRCNN | U. B. Gewali, S. T. Monteiro, E. Saber, "Spectral super-resolution with optimized bands" | Remote Sensing 2019 | [paper](https://www.mdpi.com/2072-4292/11/14/1648), [code](https://github.com/UBGewali/optimized-spectral-superresolution) |
+| AWAN | J. Li et al., "Adaptive weighted attention network with camera spectral sensitivity prior for spectral reconstruction from RGB images" | CVPRW 2020 | [paper](https://arxiv.org/abs/2005.09305), [code](https://github.com/Deep-imagelab/AWAN) |
+| FMNet | L. Zhang et al., "Pixel-aware deep function-mixture network for spectral super-resolution" | AAAI 2020 | [paper](https://ojs.aaai.org/index.php/AAAI/article/view/6978), [arXiv](https://arxiv.org/abs/1903.10501) |
+| HRNet | Y. Zhao et al., "Hierarchical regression network for spectral reconstruction from RGB images" | CVPRW 2020 | [paper](https://arxiv.org/abs/2005.04703), [code](https://github.com/zhaoyuzhi/Hierarchical-Regression-Network-for-Spectral-Reconstruction-from-RGB-Images) |
+| HSRnet | J. He et al., "Spectral response function-guided deep optimization-driven network for spectral super-resolution" | IEEE TNNLS 2022 | [paper](https://ieeexplore.ieee.org/document/9357488), [arXiv](https://arxiv.org/abs/2011.09701), [code](https://github.com/JiangHe96/HSRnet) |
+| HSACS | J. Li et al., "Deep hybrid 2-D–3-D CNN based on dual second-order attention with camera spectral sensitivity prior for spectral super-resolution" | IEEE TNNLS 2023 | [paper](https://ieeexplore.ieee.org/document/9506982) |
+| GDNet | Z. Zhu et al., "Deep amended gradient descent for efficient spectral reconstruction from single RGB images" | IEEE TCI 2021 | [paper](https://ieeexplore.ieee.org/document/9599509), [arXiv](https://arxiv.org/abs/2108.05547), [code](https://github.com/zbzhzhy/GD-Net) |
+| MPRNet | S. W. Zamir et al., "Multi-stage progressive image restoration" | CVPR 2021 | [paper](https://arxiv.org/abs/2102.02808), [code](https://github.com/swz30/MPRNet) |
+| SSDCN | W. Chen, X. Zheng, X. Lu, "Semi-supervised spectral degradation constrained network for spectral super-resolution" | IEEE GRSL 2022 | [paper](https://ieeexplore.ieee.org/document/9440658), [code](https://github.com/XiangtaoZheng/SSDCN) |
+| MSTPP | Y. Cai et al., "MST++: Multi-stage spectral-wise transformer for efficient spectral reconstruction" | CVPRW 2022 | [paper](https://arxiv.org/abs/2204.07908), [code](https://github.com/caiyuanhao1998/MST-plus-plus) |
+| HDNet | X. Hu et al., "HDNet: High-resolution dual-domain learning for spectral compressive imaging" | CVPR 2022 | [paper](https://arxiv.org/abs/2203.02149), [code](https://github.com/caiyuanhao1998/MST) |
+| DRCRNet | J. Li et al., "DRCR Net: Dense residual channel re-calibration network with non-local purification for spectral super resolution" | CVPRW 2022 | [paper](https://openaccess.thecvf.com/content/CVPR2022W/NTIRE/html/Li_DRCR_Net_Dense_Residual_Channel_Re-Calibration_Network_With_Non-Local_Purification_CVPRW_2022_paper.html), [code](https://github.com/jojolee6513/DRCR-net) |
+| DAUNet | S. Du et al., "Degradation aware unfolding network for spectral super-resolution" | IEEE GRSL 2023 | [paper](https://ieeexplore.ieee.org/document/10376181), [code](https://github.com/dusongcheng/DAUNet-master) |
+| RepCPSI | C. Wu et al., "RepCPSI: Coordinate-preserving proximity spectral interaction network with reparameterization for lightweight spectral super-resolution" | IEEE TGRS 2023 | [record](https://dblp.org/rec/journals/tgrs/WuLSLD23) |
+| HPRN | C. Wu et al., "HPRN: Holistic prior-embedded relation network for spectral super-resolution" | IEEE TNNLS 2023 | [paper](https://arxiv.org/abs/2112.14608), [code](https://github.com/Deep-imagelab/HPRN) |
+| MSFN | Y. Wu, R. Dian, S. Li, "Multistage spatial–spectral fusion network for spectral super-resolution" | IEEE TNNLS 2025 | [paper](https://doi.org/10.1109/TNNLS.2024.3460190), [code](https://github.com/Matsuri247/MSFN-for-Spectral-Super-Resolution) |
+| GMSR | X. Wang et al., "GMSR: Gradient-guided Mamba for spectral reconstruction from RGB images" | Neural Networks 2025 | [arXiv](https://arxiv.org/abs/2405.07777), [code](https://github.com/wxy11-27/GMSR) |
+| SSRMamba | B. Li, X. Wang, H. Xu, "SSRMamba: Efficient visual state space model for spectral super-resolution" | ICASSP 2025 | [record](https://dblp.org/pid/234/2761.html) |
+| M3SR | Y. Zhang et al., "M3SR: Multi-scale multi-perceptual Mamba for efficient spectral reconstruction" | AAAI 2026 | [paper](https://doi.org/10.1609/aaai.v40i15.38297), [code](https://github.com/zhangyuzecn/M3SR) |
+| RestoreRWKV | Z. Yang et al., "Restore-RWKV: Efficient and effective medical image restoration with RWKV" | arXiv 2024 | [paper](https://arxiv.org/abs/2407.11087), [code](https://github.com/Yaziwel/Restore-RWKV) |
+
+
 ## Practical notes
 
-* **Tiled evaluation:** if a whole validation/test image does not fit in GPU memory,`n  `train.py` and `test.py` switch to overlapping 128×128 tiles for that model and`n  print a note. The metrics are still computed on the whole image.`n* **GPU memory:** 6 GB fits most models at `--batch_size 8 --data.crop_size 64`.
+* **Tiled evaluation:** if a whole validation/test image does not fit in GPU memory,
+  `train.py` and `test.py` switch to overlapping 128×128 tiles for that model and
+  print a note. The metrics are still computed on the whole image.
+* **GPU memory:** 6 GB fits most models at `--batch_size 8 --data.crop_size 64`.
   Batch 16 at crop 128 needs more memory for the larger models.
 * **Mixed precision:** float16 autocast is on by default. It is switched off
   automatically on GeForce GTX 16xx cards, where some float16 convolutions
